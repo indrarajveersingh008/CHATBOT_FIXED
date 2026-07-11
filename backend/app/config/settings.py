@@ -20,7 +20,10 @@ class Settings:
 
     # SQLite by default so the project runs with zero extra setup.
     # Set DATABASE_URL on Render/production to point at Postgres instead.
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./ai_nexus.db")
+    _db_url: str = os.getenv("DATABASE_URL", "sqlite:///./ai_nexus.db")
+    if _db_url.startswith("postgres://"):
+        _db_url = _db_url.replace("postgres://", "postgresql://", 1)
+    DATABASE_URL: str = _db_url
 
     UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", "uploads")
 
